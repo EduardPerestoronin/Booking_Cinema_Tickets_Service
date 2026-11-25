@@ -9,6 +9,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{93AC94
 		Domain\Use-caseDiagram.png = Domain\Use-caseDiagram.png
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{97A4C823-C205-4C99-A60D-27FB61AB503A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{1CE27163-6F23-4F32-9877-4CF814461697}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DomainApp", "DomainApp", "{05A92D43-0F39-4BF1-8CB2-3A2E9566A800}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CinemaBooking.ValueObjects", "Domain\CinemaBooking.ValueObjects\CinemaBooking.ValueObjects.csproj", "{25D04FFB-EBCC-4BD5-8099-E8F3C96D123C}"
@@ -16,6 +20,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CinemaBooking.Domain", "Domain\CinemaBooking.Domain\CinemaBooking.Domain.csproj", "{9826553B-13C1-48C5-A9C3-A5391B44A19B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CinemaBooking.Domain.Repositories.Abstractions", "Domain\CinemaBooking.Domain.Repositories.Abstractions\CinemaBooking.Domain.Repositories.Abstractions.csproj", "{DE4829E4-0BBC-46F8-AD85-254EA7F45F2C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CinemaBooking.Infrastructure.EntityFramework", "Infrastructure\CinemaBooking.Infrastructure.EntityFramework\CinemaBooking.Infrastructure.EntityFramework.csproj", "{BBAF5B5C-3B7B-46C7-8A09-18C4116F54EC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CinemaBooking.WebHost", "Presentation\CinemaBooking.WebHost\CinemaBooking.WebHost.csproj", "{34C3DE82-E64B-4A18-8AE0-3314D111F8ED}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DomainApp", "DomainApp\DomainApp.csproj", "{292DF336-0FFA-4C2F-9918-A5706A319099}"
 EndProject
@@ -37,6 +45,14 @@ Global
 		{DE4829E4-0BBC-46F8-AD85-254EA7F45F2C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DE4829E4-0BBC-46F8-AD85-254EA7F45F2C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DE4829E4-0BBC-46F8-AD85-254EA7F45F2C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BBAF5B5C-3B7B-46C7-8A09-18C4116F54EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BBAF5B5C-3B7B-46C7-8A09-18C4116F54EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BBAF5B5C-3B7B-46C7-8A09-18C4116F54EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BBAF5B5C-3B7B-46C7-8A09-18C4116F54EC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{34C3DE82-E64B-4A18-8AE0-3314D111F8ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34C3DE82-E64B-4A18-8AE0-3314D111F8ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34C3DE82-E64B-4A18-8AE0-3314D111F8ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{34C3DE82-E64B-4A18-8AE0-3314D111F8ED}.Release|Any CPU.Build.0 = Release|Any CPU
 		{292DF336-0FFA-4C2F-9918-A5706A319099}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{292DF336-0FFA-4C2F-9918-A5706A319099}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{292DF336-0FFA-4C2F-9918-A5706A319099}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -49,6 +65,8 @@ Global
 		{25D04FFB-EBCC-4BD5-8099-E8F3C96D123C} = {93AC94B2-019E-4880-B6CC-0CCD525B6F2A}
 		{9826553B-13C1-48C5-A9C3-A5391B44A19B} = {93AC94B2-019E-4880-B6CC-0CCD525B6F2A}
 		{DE4829E4-0BBC-46F8-AD85-254EA7F45F2C} = {93AC94B2-019E-4880-B6CC-0CCD525B6F2A}
+		{BBAF5B5C-3B7B-46C7-8A09-18C4116F54EC} = {97A4C823-C205-4C99-A60D-27FB61AB503A}
+		{34C3DE82-E64B-4A18-8AE0-3314D111F8ED} = {1CE27163-6F23-4F32-9877-4CF814461697}
 		{292DF336-0FFA-4C2F-9918-A5706A319099} = {05A92D43-0F39-4BF1-8CB2-3A2E9566A800}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
