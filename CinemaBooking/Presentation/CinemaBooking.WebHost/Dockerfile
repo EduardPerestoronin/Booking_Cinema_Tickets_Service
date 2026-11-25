@@ -7,6 +7,8 @@ FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["Presentation/CinemaBooking.WebHost/CinemaBooking.WebHost.csproj", "Presentation/CinemaBooking.WebHost/"]
+COPY ["Application/CinemaBooking.Application.Services/CinemaBooking.Application.Services.csproj", "Application/CinemaBooking.Application.Services/"]
+COPY ["Application/CinemaBooking.Application.Models/CinemaBooking.Application.Models.csproj", "Application/CinemaBooking.Application.Models/"]
 COPY ["Infrastructure/CinemaBooking.Infrastructure.EntityFramework/CinemaBooking.Infrastructure.EntityFramework.csproj", "Infrastructure/CinemaBooking.Infrastructure.EntityFramework/"]
 COPY ["Domain/CinemaBooking.Domain/CinemaBooking.Domain.csproj", "Domain/CinemaBooking.Domain/"]
 COPY ["Domain/CinemaBooking.ValueObjects/CinemaBooking.ValueObjects.csproj", "Domain/CinemaBooking.ValueObjects/"]
