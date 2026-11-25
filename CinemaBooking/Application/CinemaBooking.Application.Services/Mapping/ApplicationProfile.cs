@@ -56,6 +56,9 @@ public class ApplicationProfile : Profile
             .ForCtorParam(nameof(BookingModel.Status), opt => opt.MapFrom(src => src.Status.ToString()))
             .ForCtorParam(nameof(BookingModel.Seats), opt => opt.MapFrom(src => src.Seats
                 .OrderBy(s => s.Row.Value)
+                .ThenBy(s => s.Number.Value)))
+            .ForMember(dest => dest.Seats, opt => opt.MapFrom(src => src.Seats
+                .OrderBy(s => s.Row.Value)
                 .ThenBy(s => s.Number.Value)));
     }
 }
