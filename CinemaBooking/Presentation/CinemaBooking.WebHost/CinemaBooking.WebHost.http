@@ -1,0 +1,181 @@
+@host = http://localhost:5076
+@adminId = a0000000-0000-0000-0000-000000000001
+@alexeyId = c0000000-0000-0000-0000-000000000001
+@mariaId = c0000000-0000-0000-0000-000000000002
+@hallId = b0000000-0000-0000-0000-000000000001
+@sessionStart = 2027-01-15T18:00:00Z
+
+###
+GET {{host}}/api/v1/Halls
+Accept: application/json
+
+###
+GET {{host}}/api/v1/Users
+Accept: application/json
+
+###
+GET {{host}}/api/v1/Administrators
+Accept: application/json
+
+###
+# @name createMovie
+POST {{host}}/api/v1/Movies
+Content-Type: application/json
+
+{
+  "administratorId": "{{adminId}}",
+  "title": "Дюна: Часть вторая",
+  "description": "Пол Атрейдес объединяется с фрименами.",
+  "duration": 166
+}
+
+###
+# @name createSession
+POST {{host}}/api/v1/Sessions
+Content-Type: application/json
+
+{
+  "administratorId": "{{adminId}}",
+  "movieId": "{{createMovie.response.body.$.id}}",
+  "hallId": "{{hallId}}",
+  "startTime": "{{sessionStart}}"
+}
+
+###
+POST {{host}}/api/v1/Sessions
+Content-Type: application/json
+
+{
+  "administratorId": "{{adminId}}",
+  "movieId": "{{createMovie.response.body.$.id}}",
+  "hallId": "{{hallId}}",
+  "startTime": "2027-01-15T19:00:00Z"
+}
+
+###
+GET {{host}}/api/v1/Movies?userId={{alexeyId}}
+Accept: application/json
+
+###
+GET {{host}}/api/v1/Sessions?userId={{alexeyId}}&movieId={{createMovie.response.body.$.id}}
+Accept: application/json
+
+###
+# @name seats
+GET {{host}}/api/v1/Sessions/{{createSession.response.body.$.id}}/seats?userId={{alexeyId}}
+Accept: application/json
+
+###
+# @name alexeyBooking
+POST {{host}}/api/v1/Bookings
+Content-Type: application/json
+
+{
+  "userId": "{{alexeyId}}",
+  "sessionId": "{{createSession.response.body.$.id}}"
+}
+
+###
+POST {{host}}/api/v1/Bookings/{{alexeyBooking.response.body.$.id}}/seats
+Content-Type: application/json
+
+{
+  "userId": "{{alexeyId}}",
+  "seatId": "{{seats.response.body.$[0].id}}"
+}
+
+###
+POST {{host}}/api/v1/Bookings/{{alexeyBooking.response.body.$.id}}/seats
+Content-Type: application/json
+
+{
+  "userId": "{{alexeyId}}",
+  "seatId": "{{seats.response.body.$[1].id}}"
+}
+
+###
+POST {{host}}/api/v1/Bookings/{{alexeyBooking.response.body.$.id}}/complete
+Content-Type: application/json
+
+{
+  "userId": "{{alexeyId}}"
+}
+
+###
+# @name mariaBooking
+POST {{host}}/api/v1/Bookings
+Content-Type: application/json
+
+{
+  "userId": "{{mariaId}}",
+  "sessionId": "{{createSession.response.body.$.id}}"
+}
+
+###
+POST {{host}}/api/v1/Bookings/{{mariaBooking.response.body.$.id}}/seats
+Content-Type: application/json
+
+{
+  "userId": "{{mariaId}}",
+  "seatId": "{{seats.response.body.$[0].id}}"
+}
+
+###
+POST {{host}}/api/v1/Bookings/{{alexeyBooking.response.body.$.id}}/cancel
+Content-Type: application/json
+
+{
+  "userId": "{{mariaId}}"
+}
+
+###
+POST {{host}}/api/v1/Bookings/{{mariaBooking.response.body.$.id}}/complete
+Content-Type: application/json
+
+{
+  "userId": "{{mariaId}}"
+}
+
+###
+DELETE {{host}}/api/v1/Sessions/{{createSession.response.body.$.id}}?administratorId={{adminId}}
+
+###
+POST {{host}}/api/v1/Bookings/{{alexeyBooking.response.body.$.id}}/cancel
+Content-Type: application/json
+
+{
+  "userId": "{{alexeyId}}"
+}
+
+###
+GET {{host}}/api/v1/Sessions/{{createSession.response.body.$.id}}/seats?userId={{mariaId}}
+Accept: application/json
+
+###
+POST {{host}}/api/v1/Bookings/{{mariaBooking.response.body.$.id}}/seats
+Content-Type: application/json
+
+{
+  "userId": "{{mariaId}}",
+  "seatId": "{{seats.response.body.$[0].id}}"
+}
+
+###
+POST {{host}}/api/v1/Bookings/{{mariaBooking.response.body.$.id}}/complete
+Content-Type: application/json
+
+{
+  "userId": "{{mariaId}}"
+}
+
+###
+GET {{host}}/api/v1/Users/{{alexeyId}}/bookings
+Accept: application/json
+
+###
+GET {{host}}/api/v1/Bookings?administratorId={{adminId}}&sessionId={{createSession.response.body.$.id}}
+Accept: application/json
+
+###
+GET {{host}}/api/v1/Bookings?administratorId={{adminId}}
+Accept: application/json

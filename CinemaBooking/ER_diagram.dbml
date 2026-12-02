@@ -1,0 +1,101 @@
+Project cinema_db {
+  database_type: "PostgreSQL"
+}
+
+Table users {
+  id uuid [pk]
+  name varchar(50) [not null]
+  email varchar(100) [not null, unique]
+  created_at timestamp [not null]
+
+}
+
+Table administrators {
+  id uuid [pk]
+  name varchar(50) [not null]
+  email varchar(100) [not null, unique]
+  created_at timestamp [not null]
+
+}
+
+Table movies {
+  id uuid [pk]
+  title varchar(200) [not null]
+  description text [not null]
+  duration int [not null]
+  created_at timestamp [not null]
+  created_by_admin_id uuid [not null]
+
+  Indexes {
+    (created_by_admin_id) [name: 'idx_movies_created_by']
+  }
+}
+
+Table halls {
+  id uuid [pk]
+  name varchar(50) [not null]
+  total_seats int [not null]
+}
+
+Table seats {
+  id uuid [pk]
+  hall_id uuid [not null]
+  row_number int [not null]
+  seat_number int [not null]
+
+  Indexes {
+    (hall_id, row_number, seat_number) [unique, name: 'uk_seat_position']
+  }
+}
+
+Table sessions {
+  id uuid [pk]
+  movie_id uuid [not null]
+  hall_id uuid [not null]
+  start_time timestamp [not null]
+  status varchar(20) [not null, default: 'Active']
+  created_by_admin_id uuid [not null]
+
+  Indexes {
+    (movie_id) [name: 'idx_sessions_movie']
+    (hall_id) [name: 'idx_sessions_hall']
+    (start_time) [name: 'idx_sessions_start_time']
+    (created_by_admin_id) [name: 'idx_sessions_created_by']
+  }
+}
+
+Table bookings {
+  id uuid [pk]
+  user_id uuid [not null]
+  session_id uuid [not null]
+  created_at timestamp [not null]
+  expires_at timestamp [not null]
+  status varchar(20) [not null]
+
+  Indexes {
+    (user_id) [name: 'idx_bookings_user']
+    (session_id) [name: 'idx_bookings_session']
+    (status) [name: 'idx_bookings_status']
+  }
+}
+
+Table booking_seats {
+  id uuid [pk]
+  booking_id uuid [not null]
+  seat_id uuid [not null]
+
+  Indexes {
+    (booking_id, seat_id) [unique, name: 'uk_booking_seat']
+  }
+
+}
+
+Ref: seats.hall_id > halls.id [delete: cascade]
+Ref: sessions.movie_id > movies.id [delete: restrict]
+Ref: sessions.hall_id > halls.id [delete: restrict]
+Ref: sessions.created_by_admin_id > administrators.id [delete: restrict]
+Ref: movies.created_by_admin_id > administrators.id [delete: restrict]
+Ref: bookings.user_id > users.id [delete: restrict]
+Ref: bookings.session_id > sessions.id [delete: restrict]
+Ref: booking_seats.booking_id > bookings.id [delete: cascade]
+Ref: booking_seats.seat_id > seats.id [delete: restrict]
