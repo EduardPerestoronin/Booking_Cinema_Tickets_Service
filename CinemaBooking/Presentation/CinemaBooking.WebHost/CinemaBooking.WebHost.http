@@ -1,0 +1,6 @@
+@CinemaBooking.WebHost_HostAddress = http://localhost:5076
+
+GET {{CinemaBooking.WebHost_HostAddress}}/swagger
+Accept: text/html
+
+###
